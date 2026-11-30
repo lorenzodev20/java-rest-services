@@ -32,5 +32,6 @@ build/
 ### VS Code ###
 .vscode/
 
-### macOS ###
+### MAC Files ###
+**/.DS_Store
 .DS_Store
