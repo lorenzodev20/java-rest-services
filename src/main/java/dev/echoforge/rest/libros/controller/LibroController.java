@@ -59,8 +59,10 @@ public class LibroController {
         //return libroRepository.findByLikeTituloSQL("%"+titulo+"%");
     }
 
+    // En este caso anoté @ResponseBody, sin embargo, no es obligatorio colocarlo
+    // Ya que la notación de @RestController lo hereda asi que todos los métodos automáticamente lo usan
     @PostMapping
-    public LibroEntity save(@RequestBody LibroEntity libroEntity) {
+    public @ResponseBody LibroEntity save(@RequestBody LibroEntity libroEntity) {
         return libroRepository.save(libroEntity);
     }
 
@@ -85,21 +87,21 @@ public class LibroController {
 
     @DeleteMapping("/{id}")
     public void delete(@PathVariable("id") Integer id) {
-        // Metodo para eliminar un libro de manera física (eliminación real de la base de datos)
+        // Método para eliminar un libro de manera física (eliminación real de la base de datos)
         /*
-        if (!libroRepository.existsById(id)) {
-            throw new RuntimeException("Libro no encontrado");
-        }
-        libroRepository.deleteById(id); // Fisico
+            if (!libroRepository.existsById(id)) {
+                throw new RuntimeException("Libro no encontrado");
+            }
+            libroRepository.deleteById(id); // Físico
         */
-        // Metodo para eliminar un libro de manera lógica (cambiar el estado del libro a "0" o "inactivo")
+        // Método para eliminar un libro de manera lógica (cambiar el estado del libro a "0" o "inactivo")
         /*
-        LibroEntity libroEntity = libroRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Libro no encontrado"));
-        libroEntity.setEstado("0");
-        libroRepository.save(libroEntity);
+            LibroEntity libroEntity = libroRepository.findById(id)
+                    .orElseThrow(() -> new RuntimeException("Libro no encontrado"));
+            libroEntity.setEstado("0");
+            libroRepository.save(libroEntity);
          */
-        // Metodo para eliminar un libro de manera lógica (cambiar el estado del libro a "0" o "inactivo") usando una consulta nativa
+        // Método para eliminar un libro de manera lógica (cambiar el estado del libro a "0" o "inactivo") usando una consulta nativa
         if (!libroRepository.existsById(id)) {
             throw new RuntimeException("Libro no encontrado");
         }

@@ -10,4 +10,4 @@ VALUES (1, 'Clean Code', 'Guía práctica para escribir código legible, manteni
        (9, 'Head First Design Patterns', 'Explicación visual y práctica de los patrones de diseño orientados a objetos.', 694, '0'),
        (10, 'Microservices Patterns', 'Patrones arquitectónicos para diseñar, desplegar y mantener arquitecturas de microservicios.', 520, '1');
 
-ALTER TABLE libros ALTER COLUMN id RESTART WITH 11;
+ALTER TABLE libros AUTO_INCREMENT = 11;
