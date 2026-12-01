@@ -8,7 +8,10 @@ import jakarta.persistence.*;
 @Entity(name = "LibroEntity")// JPQL - Java Persistency Query Language - Recomendado
 public class LibroEntity {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    // @GeneratedValue(strategy = GenerationType.IDENTITY) // Para MySQL
+    // Para DB que trabajen con secuencias
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "seqLibro")
+    @SequenceGenerator(name = "seqLibro", sequenceName = "SEQ_LIBRO", allocationSize = 1)
     private Integer id;
     private String titulo;
     private String resumen;
